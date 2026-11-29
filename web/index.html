@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnkey Automation & Web MVP Studio</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b1120; color: #e2e8f0; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+    .card { background: #1e293b; border-radius: 14px; padding: 24px; margin-top: 20px; }
+    input, select, textarea, button { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; }
+    button { background: #38bdf8; color: #0f172a; font-weight: 700; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Turnkey Bots, AI Agents &amp; Web MVPs</h1>
+    <p>Clean Python/FastAPI backend, responsive frontend, and 24/7 VPS deployment.</p>
+    <div class="card">
+      <h2>Instant Estimate</h2>
+      <select id="svc">
+        <option value="landing">Turnkey Landing Page ($150+)</option>
+        <option value="telegram_bot">Telegram Bot ($120+)</option>
+        <option value="ai_rag">AI / RAG Assistant ($250+)</option>
+        <option value="scraper">Web Scraper ($100+)</option>
+      </select>
+      <button onclick="calc()">Calculate Estimate</button>
+      <p id="out"></p>
+    </div>
+  </div>
+  <script>
+    async function calc() {
+      const res = await fetch('/api/quote', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ service: document.getElementById('svc').value, include_deploy: true })
+      });
+      const d = await res.json();
+      document.getElementById('out').textContent = `Estimated baseline (with VPS deploy): $${d.estimated_usd}`;
+    }
+  </script>
+</body>
+</html>
