@@ -13,3 +13,5 @@ pip install -r requirements.txt pytest
 pytest -v
 uvicorn src.server:app --reload
 ```
+
+The local demo keeps form submissions in memory. The public lead summary shows only a count, not contact details. Restarting resets the demo data. For a live deployment, configure private, authenticated access to stored submissions and define a retention policy.

@@ -19,4 +19,6 @@ def test_landing_quote_and_lead_capture() -> None:
 
     sub = client.post("/api/leads", json={"name": "Alex", "contact": "@alex_ceo", "project_brief": "Need an AI support bot with FastAPI backend"})
     assert sub.status_code == 200 and sub.json()["ok"] is True
-    assert client.get("/api/leads").json()["count"] >= 1
+    summary = client.get("/api/leads").json()
+    assert summary["count"] >= 1
+    assert set(summary) == {"count"}

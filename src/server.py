@@ -59,4 +59,5 @@ def submit_lead(req: LeadSubmission) -> dict[str, Any]:
 
 @app.get("/api/leads")
 def list_leads() -> dict[str, Any]:
-    return {"count": len(LEADS), "items": LEADS}
+    # The public demo exposes a count, never submitted contact details.
+    return {"count": len(LEADS)}
