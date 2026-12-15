@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru" data-mode="preview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стык — конструктор стеллажа</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Стык — конструктор стеллажа">
+  <meta property="og:description" content="Укажите габариты, выберите отделку и положение дверец. Смету можно скачать, а проект открыть по ссылке.">
+  <meta property="og:url" content="https://darksoft010210.github.io/turnkey-landing-mvp-starter/">
+  <meta property="og:image" content="https://darksoft010210.github.io/turnkey-landing-mvp-starter/share.jpg">
+  <meta property="og:image:alt" content="Стеллаж с оливковыми дверцами в интерьере мастерской">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Соберите модульный стеллаж. Выберите габариты, расположение и цвет дверец. Смету можно скачать или сохранить по ссылке.">
+  <meta name="theme-color" content="#f6f2e9">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/Lora.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="page bar">
+    <a class="brand" href="#collection"><img src="./mark.svg" width="39" height="39" alt="">Стык</a>
+    <nav aria-label="Основное меню">
+      <a href="#collection">Коллекция</a>
+      <a href="#design">Конструктор</a>
+      <a href="#questions">Как заказать</a>
+    </nav>
+    <a class="code" href="https://github.com/DarkSoft010210/turnkey-landing-mvp-starter">GitHub
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>
+    </a>
+  </header>
+  <main>
+    <section id="collection" class="page hero" aria-labelledby="headline">
+      <div class="story">
+        <p class="kicker">Коллекция 01 / Стеллажи</p>
+        <h1 id="headline">У каждой вещи<br>своя полка</h1>
+        <p class="deck">Подберите стеллаж по размеру стены. Оставьте книги на виду, а провода спрячьте за дверцами.</p>
+        <a class="primary" href="#design">Собрать стеллаж
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <p id="startPrice" class="note">От 12 520 ₽ за открытый стеллаж</p>
+      </div>
+      <figure class="gallery">
+        <img id="scene" src="./images/room-moss.webp" width="1500" height="1320" fetchpriority="high" alt="Деревянный стеллаж с четырьмя оливковыми дверцами в светлой комнате">
+        <figcaption>
+          <div class="legend"><span id="counter">01 / 03</span><span id="colorTitle">Мох · 162 × 120 см</span></div>
+          <div class="arrows">
+            <button type="button" id="prev" aria-label="Предыдущий ракурс">
+              <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M20 9H2m7-7L2 9l7 7"/></svg>
+            </button>
+            <button type="button" id="next" aria-label="Следующий ракурс">
+              <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M2 9h18m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="design" aria-labelledby="designTitle">
+      <div class="page">
+        <div class="heading">
+          <h2 id="designTitle">Ваш стеллаж</h2>
+          <button type="button" class="under" id="reset">Вернуть исходный вариант</button>
+        </div>
+        <div class="builder">
+          <div>
+            <div class="stage">
+              <div id="outline">
+                <span id="width"></span>
+                <span id="height"></span>
+                <div id="front" role="group" aria-label="Положение дверец"></div>
+                <div class="legs" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="instruction">Нажмите на ячейку, чтобы добавить или убрать дверцу.</p>
+          </div>
+          <form id="options">
+            <fieldset>
+              <legend>Ширина</legend>
+              <div id="columns" class="choices"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Высота</legend>
+              <div id="rows" class="choices"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Цвет дверец</legend>
+              <div id="finishes" class="choices"></div>
+            </fieldset>
+            <label class="assembly"><input type="checkbox" id="assembly"><span>Добавить сборку</span><span id="fee"></span></label>
+            <div id="summary" aria-live="polite">
+              <span id="sizes"></span>
+              <strong id="total"></strong>
+            </div>
+            <div class="actions">
+              <button type="button" class="primary" id="review">Посмотреть смету</button>
+              <button type="button" class="under" id="share">Скопировать ссылку</button>
+            </div>
+            <p id="notice" role="status"></p>
+            <input id="url" aria-label="Ссылка на стеллаж" readonly hidden>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="questions" class="page">
+      <h2>Как заказать</h2>
+      <div class="faq">
+        <details open>
+          <summary>Как проверить, что стеллаж поместится?</summary>
+          <p>Замерьте свободную ширину стены на уровне пола и верхней полки. Возьмите меньший размер. В конструкторе указаны габариты вместе с боковинами и ножками. Глубина корпуса — 34 см.</p>
+        </details>
+        <details>
+          <summary>Что входит в стоимость?</summary>
+          <p>Основание с ножками и крепежом, полки, перегородки и выбранные дверцы. Сборка добавляется отдельно. Доставка и предметы на полках в расчёт не входят.</p>
+        </details>
+        <details>
+          <summary>Куда попадёт расчёт?</summary>
+          <p id="scope">Это пример сайта вымышленной мастерской. Смета сохраняется на Вашем устройстве. В ссылке только размеры, расположение дверец, цвет и выбор сборки. Заявки и платежи никуда не отправляются.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="page">
+    <span>Стык · Демонстрация мебельной мастерской</span>
+    <a href="#collection">К коллекции ↑</a>
+  </footer>
+  <dialog id="estimate" aria-labelledby="estimateTitle">
+    <div class="heading">
+      <h2 id="estimateTitle">Смета</h2>
+      <button id="close" type="button" aria-label="Закрыть смету">×</button>
+    </div>
+    <p id="description"></p>
+    <div id="sketch" aria-hidden="true"></div>
+    <p class="note" id="coordinates">Ячейка A1 находится внизу слева.</p>
+    <div id="lines"></div>
+    <div class="sum"><span>Всего</span><strong id="grand"></strong></div>
+    <p class="note" id="terms">Цены демонстрационные. Доставка не включена.</p>
+    <div class="actions">
+      <button class="primary" type="button" id="download">Скачать смету</button>
+      <button class="under" type="button" id="print">Печать / PDF</button>
+    </div>
+    <form id="submitForm" hidden>
+      <h3>Заявка в локальную базу</h3>
+      <p class="note">Используйте тестовые данные. Внешних уведомлений нет.</p>
+      <label>Имя<input name="name" required minlength="2" maxlength="80" autocomplete="off"></label>
+      <label>Контакт<input name="contact" required minlength="3" maxlength="120" autocomplete="off"></label>
+      <button class="primary" type="submit" id="submit">Сохранить заявку</button>
+      <p id="outcome" role="status"></p>
+    </form>
+  </dialog>
+  <noscript>Для расчёта стоимости включите JavaScript.</noscript>
+</body>
+</html>

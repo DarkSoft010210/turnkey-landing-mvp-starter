@@ -7,9 +7,13 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
-app = FastAPI(title="Turnkey Landing & MVP API", version="1.0.0")
+from src.furniture import DOCS, ChangedRequest, Configuration, WorkshopRequest, calculate, save_request
+
+app = FastAPI(title="Workshop landing and quote API", version="2.0.0")
+app.state.workshop_db = Path("data/workshop.sqlite3")
 
 LEADS: list[dict[str, Any]] = []
 
@@ -28,6 +32,7 @@ class QuoteRequest(BaseModel):
 
 
 class LeadSubmission(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     name: str = Field(min_length=2, max_length=80)
     contact: str = Field(min_length=3, max_length=120)
     project_brief: str = Field(min_length=10, max_length=2000)
@@ -35,6 +40,25 @@ class LeadSubmission(BaseModel):
 
 @app.get("/", response_class=HTMLResponse)
 def landing_page() -> str:
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    return html.replace('data-mode="preview"', 'data-mode="local"', 1)
+
+
+@app.post("/api/furniture/quote")
+def quote_furniture(req: Configuration) -> dict:
+    return calculate(req)
+
+
+@app.post("/api/furniture/requests")
+def request_furniture(req: WorkshopRequest) -> dict:
+    try:
+        return save_request(app.state.workshop_db, req)
+    except ChangedRequest as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.get("/legacy", response_class=HTMLResponse)
+def legacy_example() -> str:
     return (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
 
 
@@ -52,7 +76,12 @@ def estimate_quote(req: QuoteRequest) -> dict[str, Any]:
 
 @app.post("/api/leads")
 def submit_lead(req: LeadSubmission) -> dict[str, Any]:
-    entry = {"id": len(LEADS) + 1, "name": req.name.strip(), "contact": req.contact.strip(), "project_brief": req.project_brief.strip()}
+    entry = {
+        "id": len(LEADS) + 1,
+        "name": req.name.strip(),
+        "contact": req.contact.strip(),
+        "project_brief": req.project_brief.strip(),
+    }
     LEADS.append(entry)
     return {"ok": True, "lead_id": entry["id"]}
 
@@ -61,3 +90,6 @@ def submit_lead(req: LeadSubmission) -> dict[str, Any]:
 def list_leads() -> dict[str, Any]:
     # The public demo exposes a count, never submitted contact details.
     return {"count": len(LEADS)}
+
+
+app.mount("/", StaticFiles(directory=DOCS), name="assets")

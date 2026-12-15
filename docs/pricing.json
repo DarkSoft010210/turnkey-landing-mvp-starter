@@ -1,0 +1,44 @@
+{
+  "revision": "2026.12",
+  "module": {
+    "width": 40,
+    "height": 36,
+    "depth": 34,
+    "board": 2,
+    "feet": 10
+  },
+  "base": 4600,
+  "shelfEnd": 120,
+  "shelfPerColumn": 680,
+  "divider": 580,
+  "assembly": 2600,
+  "finishes": {
+    "moss": {
+      "name": "Мох",
+      "color": "#73795b",
+      "price": 1750
+    },
+    "clay": {
+      "name": "Глина",
+      "color": "#a4553a",
+      "price": 2050
+    },
+    "chalk": {
+      "name": "Мел",
+      "color": "#e5dfcf",
+      "price": 1650
+    }
+  },
+  "default": {
+    "columns": 4,
+    "rows": 3,
+    "doors": [
+      "A1",
+      "B1",
+      "D1",
+      "D2"
+    ],
+    "finish": "moss",
+    "assembly": false
+  }
+}
